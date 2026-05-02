@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KetoBuddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>KetoBuddy</h1>
+    <p class="tagline">Track your keto macros with confidence</p>
+  </header>
+
+  <main>
+    <section class="settings">
+      <label for="calorieGoal">Daily calorie goal</label>
+      <input type="number" id="calorieGoal" min="800" max="5000" step="50" value="2000" />
+    </section>
+
+    <section class="macros">
+      <div class="macro-card" data-macro="fat">
+        <div class="macro-header">
+          <h2>Fat</h2>
+          <span class="indicator" id="fatIndicator" aria-label="fat status"></span>
+        </div>
+        <div class="macro-values">
+          <span class="current" id="fatCurrent">0</span>
+          <span class="separator">/</span>
+          <span class="target" id="fatTarget">0</span>
+          <span class="unit">g</span>
+        </div>
+        <div class="bar"><div class="fill" id="fatFill"></div></div>
+        <p class="percent-label">Target: <strong>70%</strong> of calories</p>
+        <p class="status-text" id="fatStatus"></p>
+      </div>
+
+      <div class="macro-card" data-macro="protein">
+        <div class="macro-header">
+          <h2>Protein</h2>
+          <span class="indicator" id="proteinIndicator" aria-label="protein status"></span>
+        </div>
+        <div class="macro-values">
+          <span class="current" id="proteinCurrent">0</span>
+          <span class="separator">/</span>
+          <span class="target" id="proteinTarget">0</span>
+          <span class="unit">g</span>
+        </div>
+        <div class="bar"><div class="fill" id="proteinFill"></div></div>
+        <p class="percent-label">Target: <strong>25%</strong> of calories</p>
+        <p class="status-text" id="proteinStatus"></p>
+      </div>
+
+      <div class="macro-card" data-macro="carbs">
+        <div class="macro-header">
+          <h2>Net Carbs</h2>
+          <span class="indicator" id="carbsIndicator" aria-label="carbs status"></span>
+        </div>
+        <div class="macro-values">
+          <span class="current" id="carbsCurrent">0</span>
+          <span class="separator">/</span>
+          <span class="target" id="carbsTarget">0</span>
+          <span class="unit">g</span>
+        </div>
+        <div class="bar"><div class="fill" id="carbsFill"></div></div>
+        <p class="percent-label">Target: <strong>5%</strong> of calories</p>
+        <p class="status-text" id="carbsStatus"></p>
+      </div>
+    </section>
+
+    <section class="add-food">
+      <h2>Add food</h2>
+      <form id="foodForm">
+        <input type="text" id="foodName" placeholder="Food name" required />
+        <div class="macro-inputs">
+          <label>Fat (g)<input type="number" id="foodFat" min="0" step="0.1" value="0" required /></label>
+          <label>Protein (g)<input type="number" id="foodProtein" min="0" step="0.1" value="0" required /></label>
+          <label>Net carbs (g)<input type="number" id="foodCarbs" min="0" step="0.1" value="0" required /></label>
+        </div>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="log">
+      <div class="log-header">
+        <h2>Today's log</h2>
+        <button id="clearLog" class="secondary">Clear all</button>
+      </div>
+      <ul id="foodList"></ul>
+      <p id="emptyMsg" class="empty">No foods logged yet.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
